@@ -1,0 +1,21 @@
+require "rails_helper"
+
+RSpec.describe User, type: :model do
+  describe "callbacks" do
+    describe "before_create" do
+      describe "generate_auth_token" do
+        it "generates an auth_token" do
+          user = User.create!(email_address: "test@example.com", password: "password", auth_token: nil)
+          expect(user.auth_token).to be_present
+        end
+      end
+    end
+  end
+
+  describe "#generate_auth_token" do
+    it "generates an auth_token" do
+      allow(SecureRandom).to receive(:hex).with(16).and_return("1234567890")
+      expect(User.new.generate_auth_token).to eq("1234567890")
+    end
+  end
+end
