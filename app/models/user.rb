@@ -5,6 +5,8 @@ class User < ApplicationRecord
 
   before_create :generate_auth_token
 
+  has_many :sleep_events, dependent: :delete_all
+
   def generate_auth_token
     self.auth_token = SecureRandom.hex(16)
   end

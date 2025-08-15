@@ -3,7 +3,6 @@ module Authentication
 
   included do
     before_action :require_authentication
-    helper_method :authenticated?
   end
 
   class_methods do
@@ -14,10 +13,6 @@ module Authentication
 
   private
 
-  def authenticated?
-    resume_session
-  end
-
   def require_authentication
     resume_session || request_authentication
   end
@@ -27,7 +22,7 @@ module Authentication
   end
 
   def find_user_by_auth_token
-    User.find_by(auth_token: parse_jwt(jwt)&.dig(:auth_token))
+    User.find_by(auth_token: parse_jwt(jwt)&.dig("auth_token"))
   end
 
   def jwt
