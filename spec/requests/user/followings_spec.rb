@@ -1,7 +1,7 @@
 require "rails_helper"
 require "requests/shared_examples/authentication"
 
-RSpec.describe "User::FollowingsController", type: :request do
+RSpec.describe "/user/followings", type: :request do
   describe "POST /user/followings" do
     it_behaves_like "unauthenticated", { http_method: :post, url: "/user/followings" }
 

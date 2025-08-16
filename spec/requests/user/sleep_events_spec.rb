@@ -1,7 +1,7 @@
 require "rails_helper"
 require "requests/shared_examples/authentication"
 
-RSpec.describe "User::SleepEvents", type: :request do
+RSpec.describe "/user/sleep_events", type: :request do
   include ActiveSupport::Testing::TimeHelpers
 
   describe "GET /user/sleep_events" do
