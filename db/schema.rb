@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2025_08_16_032231) do
+ActiveRecord::Schema[8.1].define(version: 2025_08_16_043017) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -21,6 +21,7 @@ ActiveRecord::Schema[8.1].define(version: 2025_08_16_032231) do
     t.bigint "user_id", null: false
     t.datetime "woke_at"
     t.index "((woke_at - slept_at))", name: "idx_sleep_duration", where: "((slept_at IS NOT NULL) AND (woke_at IS NOT NULL))"
+    t.index "user_id, ((woke_at - slept_at))", name: "idx_user_sleep_duration", where: "((slept_at IS NOT NULL) AND (woke_at IS NOT NULL))"
     t.index ["created_at"], name: "index_sleep_events_on_created_at"
     t.index ["user_id"], name: "index_sleep_events_on_user_id"
   end
