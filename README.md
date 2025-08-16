@@ -1,6 +1,7 @@
 # README
 
 This is a "good night" application, providing users with a way to track when they go to bed and when they wake up.
+Please go to [Product dev board](https://github.com/users/jeff-free/projects/1) for more details. Each pull request corresponds to a task in the board.
 
 # Setup
 * Ruby version: `3.4.1`
