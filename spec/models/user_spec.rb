@@ -1,6 +1,11 @@
 require "rails_helper"
 
 RSpec.describe User, type: :model do
+  describe "associations" do
+    it { is_expected.to have_many(:followings).class_name("User::Following").with_foreign_key(:follower_id) }
+    it { is_expected.to have_many(:following_users).class_name("User").through(:followings).source(:followee) }
+  end
+
   describe "callbacks" do
     describe "before_create" do
       describe "generate_auth_token" do
