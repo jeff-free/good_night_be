@@ -10,7 +10,7 @@ RSpec.describe "User::SleepEvents", type: :request do
     it "returns sleep events of user" do
       user = create(:user)
       first_sleep_event, second_sleep_event, third_sleep_event = create_list(:sleep_event, 3, user: user)
-      get "/user/sleep_events", headers: { "Authorization" => "Bearer #{user_auth_jwt(user)}" }
+      get "/user/sleep_events", headers: user_auth_headers(user)
       expect(response).to have_http_status(:ok)
       expect(JSON.parse(response.body)["sleep_events"]).to eq(
         [first_sleep_event, second_sleep_event, third_sleep_event].map(&:as_json)
@@ -26,7 +26,7 @@ RSpec.describe "User::SleepEvents", type: :request do
       user = create(:user)
       expect {
         post "/user/sleep_events",
-          headers: { "Authorization" => "Bearer #{user_auth_jwt(user)}" },
+          headers: user_auth_headers(user),
           params: { sleep_event: { slept_at: Time.current, woke_at: Time.current + 1.hour } }
       }.to change(user.sleep_events, :count).by(1)
       expect(response).to have_http_status(:ok)

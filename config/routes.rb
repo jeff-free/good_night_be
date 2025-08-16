@@ -8,5 +8,6 @@ Rails.application.routes.draw do
 
   namespace :user do
     resources :sleep_events, only: %i[ index create ]
+    resources :followings, only: %i[ create destroy ]
   end
 end
