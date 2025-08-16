@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2025_08_14_071320) do
+ActiveRecord::Schema[8.1].define(version: 2025_08_16_032231) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -25,6 +25,15 @@ ActiveRecord::Schema[8.1].define(version: 2025_08_14_071320) do
     t.index ["user_id"], name: "index_sleep_events_on_user_id"
   end
 
+  create_table "user_followings", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.bigint "followee_id", null: false
+    t.bigint "follower_id", null: false
+    t.datetime "updated_at", null: false
+    t.index ["followee_id"], name: "index_user_followings_on_followee_id"
+    t.index ["follower_id"], name: "index_user_followings_on_follower_id"
+  end
+
   create_table "users", force: :cascade do |t|
     t.string "auth_token"
     t.datetime "created_at", null: false
@@ -37,4 +46,6 @@ ActiveRecord::Schema[8.1].define(version: 2025_08_14_071320) do
   end
 
   add_foreign_key "sleep_events", "users"
+  add_foreign_key "user_followings", "users", column: "followee_id"
+  add_foreign_key "user_followings", "users", column: "follower_id"
 end
